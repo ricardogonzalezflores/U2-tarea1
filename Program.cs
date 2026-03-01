@@ -1,69 +1,33 @@
-﻿namespace ProgramacionEstructurada22
+﻿using System;
+using System.Collections.Generic;
+
+namespace ProgramacionEstructurada22
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            int edad=0, cantidad=0, bucle1 = 1;
-            string Entradacantidad, nombre,EntradaEdad;
-            bool mystic;
+            int edad = 0, cantidad = 0;
 
+            cantidad = PedirCantidad();
 
-            while (bucle1 != 2)
+            if (cantidad == 1)
             {
-                Console.WriteLine("ingrese la cantidad de personas");
-                Entradacantidad = Console.ReadLine();
+                Console.WriteLine("caso especial");
+                Console.WriteLine("ingrese el nombre");
+                string nombre = Console.ReadLine();
 
-                mystic = int.TryParse(Entradacantidad, out cantidad);
+                edad = PedirEdad();
 
-
-                if (mystic && cantidad >= 1)
+                if (edad >= 18)
                 {
-                    Console.WriteLine("cantidad: " + cantidad);
-                    bucle1 = 2;
+                    Console.WriteLine(nombre + " mayor de edad");
                 }
                 else
                 {
-                    Console.WriteLine("incorrecto");
+                    Console.WriteLine(nombre + " menor de edad");
                 }
             }
-            if (cantidad == 1)
-            {
-
-
-                Console.WriteLine("caso especial");
-                Console.WriteLine("ingrese el nombre");
-                nombre = Console.ReadLine();
-                bucle1 = 1;
-                while (bucle1 != 2)
-                {
-                    Console.WriteLine("ingrese la edad");
-                    EntradaEdad = Console.ReadLine();
-                    mystic = int.TryParse(EntradaEdad, out edad);
-                    if (mystic && edad >= 1)
-                    {
-                        if (edad >= 18)
-                        {
-                            Console.WriteLine(nombre + " mayor de edad");
-                        }
-                        else
-                        {
-                            Console.WriteLine(nombre + " menor de edad");
-                        }
-
-                        bucle1 = 2;
-                    }
-                    else
-                    {
-                        Console.WriteLine("edad invalida");
-                    }
-                }
-
-            }
-
-
-
-
             else
             {
                 List<string> generalnombre = new List<string>();
@@ -78,76 +42,111 @@
                 for (int i = 1; i <= cantidad; i++)
                 {
                     Console.WriteLine("ingrese el nombre");
-                    nombre = Console.ReadLine();
+                    string nombre = Console.ReadLine();
 
-                    bucle1 = 1;
-                    while (bucle1 != 2)
+                    edad = PedirEdad();
+
+                    if (edad >= 18)
                     {
-                        Console.WriteLine("ingrese la edad");
-                        EntradaEdad = Console.ReadLine();
-                        mystic = int.TryParse(EntradaEdad, out edad);
-
-
-                        if (mystic && edad >= 1)
-                        {
-                            if (edad >= 18)
-                            {
-                                nombresMayores.Add(nombre);
-                                edadesMayores.Add(edad);
-
-                                generalnombre.Add(nombre);
-                                generaledad.Add(edad);
-                            }
-                            else
-                            {
-                                nombresMenores.Add(nombre);
-                                edadesMenores.Add(edad);
-                                generalnombre.Add(nombre);
-                                generaledad.Add(edad);
-                            }
-                            bucle1 = 2;
-                        }
-
-                        else
-                        {
-                            Console.WriteLine("edad invalida");
-                        }
+                        nombresMayores.Add(nombre);
+                        edadesMayores.Add(edad);
                     }
-                   
+                    else
+                    {
+                        nombresMenores.Add(nombre);
+                        edadesMenores.Add(edad);
+                    }
 
+                    generalnombre.Add(nombre);
+                    generaledad.Add(edad);
                 }
 
-                Console.WriteLine("\nLista de personas mayores:");
-                for (int i = 0; i < nombresMayores.Count; i++)
+                MostrarListas(nombresMayores, edadesMayores,
+                              nombresMenores, edadesMenores,
+                              generalnombre, generaledad);
+            }
+        }
+
+        // FUNCION 1
+        static int PedirCantidad()
+        {
+            int cantidad = 0;
+            bool mystic;
+            int bucle1 = 1;
+            string entrada;
+
+            while (bucle1 != 2)
+            {
+                Console.WriteLine("ingrese la cantidadskcnkcns de personas");
+                entrada = Console.ReadLine();
+
+                mystic = int.TryParse(entrada, out cantidad);
+
+                if (mystic && cantidad >= 1)
                 {
-                    Console.WriteLine(nombresMayores[i] + " - " + edadesMayores[i]);
+                    Console.WriteLine("cantidad: " + cantidad);
+                    bucle1 = 2;
                 }
-
-                Console.WriteLine("\nLista de personas menores:");
-                for (int i = 0; i < nombresMenores.Count; i++)
+                else
                 {
-                    Console.WriteLine(nombresMenores[i] + " - " + edadesMenores[i]);
+                    Console.WriteLine("incorrecto");
                 }
-
-                Console.WriteLine("\nLista General:");
-                for (int i = 0; i < generalnombre.Count; i++)
-                {
-                    Console.WriteLine(generalnombre[i] + " - " + generaledad[i]);
-                }
-
-
-             
-
-
             }
 
+            return cantidad;
+        }
 
+        // FUNCION 2
+        static int PedirEdad()
+        {
+            int edad = 0;
+            bool mystic;
+            int bucle1 = 1;
+            string entrada;
 
+            while (bucle1 != 2)
+            {
+                Console.WriteLine("ingrese la edad");
+                entrada = Console.ReadLine();
 
+                mystic = int.TryParse(entrada, out edad);
 
+                if (mystic && edad >= 1)
+                {
+                    bucle1 = 2;
+                }
+                else
+                {
+                    Console.WriteLine("edad invalida");
+                }
+            }
 
+            return edad;
+        }
 
+        // PROCEDIMIENTO
+        static void MostrarListas(
+            List<string> nombresMayores, List<int> edadesMayores,
+            List<string> nombresMenores, List<int> edadesMenores,
+            List<string> generalnombre, List<int> generaledad)
+        {
+            Console.WriteLine("\nLista de personas mayores:");
+            for (int i = 0; i < nombresMayores.Count; i++)
+            {
+                Console.WriteLine(nombresMayores[i] + " - " + edadesMayores[i]);
+            }
 
+            Console.WriteLine("\nLista de personas menores:");
+            for (int i = 0; i < nombresMenores.Count; i++)
+            {
+                Console.WriteLine(nombresMenores[i] + " - " + edadesMenores[i]);
+            }
+
+            Console.WriteLine("\nLista General:");
+            for (int i = 0; i < generalnombre.Count; i++)
+            {
+                Console.WriteLine(generalnombre[i] + " - " + generaledad[i]);
+            }
         }
     }
 }
